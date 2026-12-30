@@ -1,4 +1,9 @@
+import os
+import tempfile
+
 from pyspark.shell import spark
+
+tmp_dir = tempfile.mkdtemp()
 
 csvFile = spark.read.format("csv") \
     .option("header", "true") \
@@ -9,7 +14,7 @@ csvFile = spark.read.format("csv") \
 # COMMAND ----------
 
 csvFile.write.format("csv").mode("overwrite").option("sep", "\t") \
-    .save("/tmp/my-tsv-file.tsv")
+    .save(os.path.join(tmp_dir, "my-tsv-file.tsv"))
 
 # COMMAND ----------
 
@@ -19,7 +24,7 @@ spark.read.format("json").option("mode", "FAILFAST") \
 
 # COMMAND ----------
 
-csvFile.write.format("json").mode("overwrite").save("/tmp/my-json-file.json")
+csvFile.write.format("json").mode("overwrite").save(os.path.join(tmp_dir, "my-json-file.json"))
 
 # COMMAND ----------
 
@@ -29,7 +34,7 @@ spark.read.format("parquet") \
 # COMMAND ----------
 
 csvFile.write.format("parquet").mode("overwrite") \
-    .save("/tmp/my-parquet-file.parquet")
+    .save(os.path.join(tmp_dir, "my-parquet-file.parquet"))
 
 # COMMAND ----------
 
@@ -37,7 +42,7 @@ spark.read.format("orc").load("/data/flight-data/orc/2010-summary.orc").show(5)
 
 # COMMAND ----------
 
-csvFile.write.format("orc").mode("overwrite").save("/tmp/my-json-file.orc")
+csvFile.write.format("orc").mode("overwrite").save(os.path.join(tmp_dir, "my-json-file.orc"))
 
 # COMMAND ----------
 
@@ -129,11 +134,11 @@ spark.read.jdbc(newPath, tablename, properties=props).count()  # 765
 
 
 csvFile.limit(10).select("DEST_COUNTRY_NAME", "count") \
-    .write.partitionBy("count").text("/tmp/five-csv-files2py.csv")
+    .write.partitionBy("count").text(os.path.join(tmp_dir, "five-csv-files2py.csv"))
 
 # COMMAND ----------
 
 csvFile.limit(10).write.mode("overwrite").partitionBy("DEST_COUNTRY_NAME") \
-    .save("/tmp/partitioned-files.parquet")
+    .save(os.path.join(tmp_dir, "partitioned-files.parquet"))
 
 # COMMAND ----------

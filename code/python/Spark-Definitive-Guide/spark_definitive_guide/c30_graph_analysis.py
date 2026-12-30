@@ -1,3 +1,5 @@
+import tempfile
+
 bikeStations = spark.read.option("header","true")\
   .csv("/data/bike-data/201508_station_data.csv")
 tripData = spark.read.option("header","true")\
@@ -103,7 +105,7 @@ stationGraph.bfs(fromExpr="id = 'Townsend at 7th'",
 
 # COMMAND ----------
 
-spark.sparkContext.setCheckpointDir("/tmp/checkpoints")
+spark.sparkContext.setCheckpointDir(tempfile.mkdtemp())
 
 
 # COMMAND ----------

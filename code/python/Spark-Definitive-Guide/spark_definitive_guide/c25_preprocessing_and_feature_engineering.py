@@ -1,3 +1,6 @@
+import os
+import tempfile
+
 sales = spark.read.format("csv")\
   .option("header", "true")\
   .option("inferSchema", "true")\
@@ -288,14 +291,15 @@ chisq.fit(prechi).transform(prechi)\
 
 # COMMAND ----------
 
+pca_model_dir = os.path.join(tempfile.mkdtemp(), "fittedPCA")
 fittedPCA = pca.fit(scaleDF)
-fittedPCA.write().overwrite().save("/tmp/fittedPCA")
+fittedPCA.write().overwrite().save(pca_model_dir)
 
 
 # COMMAND ----------
 
 from pyspark.ml.feature import PCAModel
-loadedPCA = PCAModel.load("/tmp/fittedPCA")
+loadedPCA = PCAModel.load(pca_model_dir)
 loadedPCA.transform(scaleDF).show()
 
 

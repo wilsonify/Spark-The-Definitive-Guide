@@ -156,7 +156,7 @@ df.sample(withReplacement, fraction, seed).count()
 # COMMAND ----------
 
 dataFrames = df.randomSplit([0.25, 0.75], seed)
-dataFrames[0].count() > dataFrames[1].count()  # False
+print(dataFrames[0].count() > dataFrames[1].count())  # False
 
 # COMMAND ----------
 
